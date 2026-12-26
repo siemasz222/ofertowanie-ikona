@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#6a40e6">
+<title>Ofertowanie</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikona-192.png">
+<link rel="apple-touch-icon" href="ikona-pelna-512.png">
+<style>
+body{margin:0;min-height:100vh;min-height:100dvh;box-sizing:border-box;padding:24px;display:grid;place-content:center;justify-items:center;gap:20px;text-align:center;background:#6a40e6;color:#fff;font:17px/1.5 system-ui,sans-serif}
+img{width:144px;height:144px}
+h1{margin:0;font-size:32px;line-height:1.1}
+p{margin:0;max-width:32ch}
+a,button{font:600 18px/1.2 system-ui,sans-serif;padding:15px 26px;border-radius:12px;border:0;background:#ffd52e;color:#1d1a4d;text-decoration:none;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<img src="ikona-192.png" alt="">
+<h1>Ofertowanie</h1>
+<button id="dodaj" hidden>Dodaj ikonę na telefon</button>
+<p id="jak">Aby dodać ikonę: menu ⋮ w Chrome, potem „Dodaj do ekranu głównego”.</p>
+<a href="https://claude.ai/artifact/5f3SkdShkJ9tVV2hPbYye3">Otwórz aplikację</a>
+<script>
+const $=i=>document.getElementById(i);
+// Otwarcie z ikony: od razu przejdź do aplikacji
+if(new URLSearchParams(location.search).has('start')){$('jak').hidden=true;location.href=document.querySelector('a').href}
+let pyt;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();pyt=e;$('dodaj').hidden=false;$('jak').hidden=true});
+$('dodaj').onclick=async()=>{const p=pyt;pyt=null;$('dodaj').hidden=true;await p?.prompt();const w=await p?.userChoice;if(w?.outcome!=='accepted')$('jak').hidden=false};
+addEventListener('appinstalled',()=>{$('dodaj').hidden=true;$('jak').hidden=false;$('jak').textContent='Gotowe. Ikona jest na ekranie telefonu.'});
+</script>
+</body>
+</html>
